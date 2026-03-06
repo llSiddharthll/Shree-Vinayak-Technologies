@@ -456,7 +456,7 @@ export function AnsibleLogo() {
 }
 
 // Map technology names to their logo components
-export const TECH_LOGOS: Record<string, () => JSX.Element> = {
+export const TECH_LOGOS: Record<string, () => React.ReactNode> = {
   "AWS GovCloud": AWSLogo,
   "Microsoft Azure": AzureLogo,
   "Google Cloud": GCPLogo,
