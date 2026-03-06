@@ -36,8 +36,8 @@ export default function ServicesPage() {
         "Inter-agency Zero Trust Networks",
         "Disaster Recovery Outfitting",
       ],
-      color: "from-[#10b981] to-[#047857]",
-      bgGlow: "bg-[#10b981]",
+      color: "from-[#FF6B00] to-[#CC5500]",
+      bgGlow: "bg-[#FF6B00]",
     },
     {
       id: "ent-arch",
@@ -50,8 +50,8 @@ export default function ServicesPage() {
         "High-Frequency Transaction Networks",
         "B2B API Gateways",
       ],
-      color: "from-[#3b82f6] to-[#1d4ed8]",
-      bgGlow: "bg-[#3b82f6]",
+      color: "from-[#FF9933] to-[#FF6B00]",
+      bgGlow: "bg-[#FF9933]",
     },
     {
       id: "cyber-ops",
@@ -79,7 +79,7 @@ export default function ServicesPage() {
         "LLM Fine-Tuning on Gov Data",
       ],
       color: "from-[#a855f7] to-[#7e22ce]",
-      bgGlow: "bg-green-500",
+      bgGlow: "bg-[#a855f7]",
     },
   ];
 
@@ -87,13 +87,13 @@ export default function ServicesPage() {
     <div className="relative z-10 w-full overflow-hidden">
       {/* Header */}
       <section className="pt-32 pb-20 border-b border-white/5 relative bg-[#07070b]">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00d2ff]/5 blur-[150px] rounded-full"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FF6B00]/5 blur-[150px] rounded-full"></div>
 
         <div className="container mx-auto px-6 text-center max-w-4xl pt-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-[#00d2ff]/20 bg-[#00d2ff]/10 text-[#00d2ff] font-semibold text-sm mb-6 uppercase tracking-widest shadow-[0_0_20px_rgba(0,210,255,0.15)]"
+            className="section-badge mb-6 inline-flex"
           >
             <Server size={16} /> Technical Competencies
           </motion.div>
@@ -103,9 +103,7 @@ export default function ServicesPage() {
             className="text-5xl md:text-6xl font-extrabold mb-8 tracking-tight"
           >
             Comprehensive{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-200 to-zinc-500">
-              Service Matrices
-            </span>
+            <span className="gradient-text">Service Matrices</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -162,7 +160,7 @@ export default function ServicesPage() {
                   <div className="space-y-4">
                     {service.features.map((feat) => (
                       <div key={feat} className="flex items-center gap-3">
-                        <Binary size={18} className="text-zinc-500" />
+                        <Binary size={18} className="text-[#FF9933]" />
                         <span className="text-zinc-300 font-medium">
                           {feat}
                         </span>
@@ -173,7 +171,7 @@ export default function ServicesPage() {
                   <div className="mt-12">
                     <Link
                       href={`/#contact`}
-                      className="inline-flex items-center gap-2 group text-white font-semibold"
+                      className="inline-flex items-center gap-2 group text-[#FF9933] font-semibold hover:text-white transition-colors"
                     >
                       <span className="border-b border-transparent group-hover:border-white transition-colors pb-1 uppercase text-sm tracking-widest">
                         Deploy Ecosystem
@@ -218,16 +216,18 @@ export default function ServicesPage() {
 
       {/* CTA Layer */}
       <section className="py-24 border-t border-white/10 text-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FF6B00]/5 to-transparent pointer-events-none" />
         <div className="container mx-auto px-6 relative z-10 max-w-3xl">
           <h2 className="text-4xl md:text-5xl font-bold mb-8">
-            Ready to Transition to Tier-1 Architecture?
+            Ready to Transition to{" "}
+            <span className="gradient-text">Tier-1 Architecture?</span>
           </h2>
           <p className="text-xl text-zinc-400 mb-10">
             We integrate deep technical prowess with administrative insight.
           </p>
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-3 group rounded-xl bg-gradient-to-r from-[#00d2ff] to-[#3a7bd5] text-white px-10 py-5 font-bold text-lg transition-transform hover:-translate-y-1 shadow-[0_0_40px_rgba(0,210,255,0.25)] hover:shadow-[0_0_50px_rgba(0,210,255,0.45)]"
+            className="gradient-btn inline-flex items-center gap-3 group rounded-xl"
           >
             Require Immediate Implementation{" "}
             <ChevronRight className="group-hover:translate-x-1 transition-transform" />

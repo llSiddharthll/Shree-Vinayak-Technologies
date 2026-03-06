@@ -1,8 +1,57 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Shield, Hexagon, Network, Eye, Target, Map } from "lucide-react";
-import Image from "next/image";
+import {
+  Shield,
+  Hexagon,
+  Network,
+  Eye,
+  Target,
+  Map,
+  Users,
+  Award,
+  Linkedin,
+  Mail,
+} from "lucide-react";
+
+const TEAM = [
+  {
+    name: "Sanad Tiwari",
+    role: "Chief Executive Officer",
+    bio: "Visionary leader with 15+ years in enterprise IT strategy. Spearheaded digital transformation for 50+ government agencies across India.",
+    initials: "ST",
+  },
+  {
+    name: "Siddharth Tiwari",
+    role: "Lead Developer",
+    bio: "Full-stack architect specializing in React, Next.js, and cloud-native applications. Built scalable platforms handling millions of transactions daily.",
+    initials: "ST",
+  },
+  {
+    name: "Priya Sharma",
+    role: "Head of Cybersecurity",
+    bio: "CISSP-certified security expert with deep expertise in zero-trust architecture, SOC operations, and government compliance frameworks.",
+    initials: "PS",
+  },
+  {
+    name: "Amit Verma",
+    role: "Cloud Architect",
+    bio: "AWS & Azure certified architect with expertise in multi-cloud orchestration, IaC automation, and high-availability infrastructure designs.",
+    initials: "AV",
+  },
+  {
+    name: "Neha Gupta",
+    role: "Project Manager",
+    bio: "PMP-certified project lead managing cross-functional teams across 30+ simultaneous government and enterprise deployments.",
+    initials: "NG",
+  },
+  {
+    name: "Rahul Joshi",
+    role: "Data Engineer",
+    bio: "Expert in building petabyte-scale ETL pipelines, real-time analytics platforms, and AI/ML integration layers for public sector data.",
+    initials: "RJ",
+  },
+];
 
 export default function AboutPage() {
   const STAGGER = {
@@ -23,15 +72,14 @@ export default function AboutPage() {
     <div className="relative z-10">
       {/* Header */}
       <section className="pt-32 pb-20 border-b border-white/10 relative overflow-hidden bg-black/40">
-        <div className="absolute top-0 right-[-10%] w-[500px] h-[500px] bg-[#00d2ff]/10 blur-[120px] rounded-full"></div>
+        <div className="absolute top-0 right-[-10%] w-[500px] h-[500px] bg-[#FF6B00]/10 blur-[120px] rounded-full"></div>
         <div className="container mx-auto px-6 text-center max-w-4xl">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-white/10 bg-white/5 text-zinc-300 font-semibold text-sm mb-6 tracking-wide uppercase"
+            className="section-badge mb-6 inline-flex"
           >
-            <Hexagon size={16} className="text-[#00d2ff]" /> Organizational
-            Identity
+            <Hexagon size={16} /> Organizational Identity
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -39,10 +87,8 @@ export default function AboutPage() {
             className="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight"
           >
             Engineering the{" "}
-            <span className="bg-gradient-to-r from-[#00d2ff] to-[#3a7bd5] bg-clip-text text-transparent">
-              Digital Backbone
-            </span>{" "}
-            of the Nation.
+            <span className="gradient-text">Digital Backbone</span> of the
+            Nation.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -66,16 +112,16 @@ export default function AboutPage() {
               whileInView="show"
               viewport={{ once: true }}
               variants={STAGGER}
-              className="glass-card p-12 relative overflow-hidden group"
+              className="glass-card p-12 relative overflow-hidden group hover:border-[#FF6B00]/20 transition-all"
             >
-              <div className="absolute top-0 right-0 p-8 text-[#00d2ff]/10 group-hover:text-[#00d2ff]/20 transition-colors">
+              <div className="absolute top-0 right-0 p-8 text-[#FF6B00]/10 group-hover:text-[#FF6B00]/20 transition-colors">
                 <Target size={120} />
               </div>
               <motion.div
                 variants={FADE_UP}
-                className="w-14 h-14 rounded-xl bg-[#00d2ff]/10 border border-[#00d2ff]/30 flex items-center justify-center mb-8"
+                className="w-14 h-14 rounded-xl bg-[#FF6B00]/10 border border-[#FF6B00]/30 flex items-center justify-center mb-8"
               >
-                <Target size={28} className="text-[#00d2ff]" />
+                <Target size={28} className="text-[#FF9933]" />
               </motion.div>
               <motion.h3 variants={FADE_UP} className="text-3xl font-bold mb-4">
                 Our Mission
@@ -95,16 +141,16 @@ export default function AboutPage() {
               whileInView="show"
               viewport={{ once: true }}
               variants={STAGGER}
-              className="glass-card p-12 relative overflow-hidden group"
+              className="glass-card p-12 relative overflow-hidden group hover:border-[#FF6B00]/20 transition-all"
             >
-              <div className="absolute top-0 right-0 p-8 text-[#3a7bd5]/10 group-hover:text-[#3a7bd5]/20 transition-colors">
+              <div className="absolute top-0 right-0 p-8 text-[#FF9933]/10 group-hover:text-[#FF9933]/20 transition-colors">
                 <Eye size={120} />
               </div>
               <motion.div
                 variants={FADE_UP}
-                className="w-14 h-14 rounded-xl bg-[#3a7bd5]/10 border border-[#3a7bd5]/30 flex items-center justify-center mb-8"
+                className="w-14 h-14 rounded-xl bg-[#FF9933]/10 border border-[#FF9933]/30 flex items-center justify-center mb-8"
               >
-                <Eye size={28} className="text-[#3a7bd5]" />
+                <Eye size={28} className="text-[#FF9933]" />
               </motion.div>
               <motion.h3 variants={FADE_UP} className="text-3xl font-bold mb-4">
                 Our Vision
@@ -122,6 +168,79 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Team Section */}
+      <section className="py-24 bg-gradient-to-b from-[#07070b] via-[#0d0d12] to-[#07070b] border-y border-white/5">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-20"
+          >
+            <span className="section-badge mb-6 inline-flex">
+              <Users size={14} /> Our Team
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 mt-4">
+              The People Behind{" "}
+              <span className="gradient-text">The Vision</span>
+            </h2>
+            <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+              A powerhouse team of certified architects, security specialists,
+              and engineers driving India&apos;s digital transformation.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {TEAM.map((member, i) => (
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="glass-card p-8 group hover:border-[#FF6B00]/20 transition-all relative overflow-hidden"
+              >
+                {/* Decorative glow */}
+                <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#FF6B00]/5 blur-[60px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                <div className="flex items-start gap-5 mb-6 relative z-10">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF6B00] to-[#FF9933] flex items-center justify-center text-white font-bold text-xl shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+                    {member.initials}
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-white">
+                      {member.name}
+                    </h4>
+                    <p className="text-[#FF9933] text-sm font-semibold">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-zinc-400 text-sm leading-relaxed mb-6 relative z-10">
+                  {member.bio}
+                </p>
+
+                <div className="flex gap-2 relative z-10">
+                  <a
+                    href="#"
+                    className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-500 hover:text-[#FF9933] hover:border-[#FF6B00]/30 transition-all"
+                  >
+                    <Linkedin size={14} />
+                  </a>
+                  <a
+                    href="#"
+                    className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-500 hover:text-[#FF9933] hover:border-[#FF6B00]/30 transition-all"
+                  >
+                    <Mail size={14} />
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Corporate Timeline / Data */}
       <section className="py-24 bg-[#050508] border-y border-white/5">
         <div className="container mx-auto px-6 max-w-5xl">
@@ -134,11 +253,11 @@ export default function AboutPage() {
             <h2 className="text-4xl font-bold mb-4 text-white">
               Milestones of Excellence
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-[#00d2ff] to-[#3a7bd5] mx-auto rounded-full"></div>
+            <div className="w-24 h-1 bg-gradient-to-r from-[#FF6B00] to-[#FF9933] mx-auto rounded-full"></div>
           </motion.div>
 
-          <div className="space-y-12 border-l-2 border-[#00d2ff]/20 pl-8 ml-4 relative">
-            <div className="absolute w-4 h-4 bg-[#00d2ff] rounded-full left-[-9px] top-2 shadow-[0_0_15px_#00d2ff]"></div>
+          <div className="space-y-12 border-l-2 border-[#FF6B00]/20 pl-8 ml-4 relative">
+            <div className="absolute w-4 h-4 bg-[#FF6B00] rounded-full left-[-9px] top-2 shadow-[0_0_15px_#FF6B00]"></div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -153,7 +272,7 @@ export default function AboutPage() {
               </p>
             </motion.div>
 
-            <div className="absolute w-4 h-4 bg-[#00d2ff] rounded-full left-[-9px] top-[140px] shadow-[0_0_15px_#00d2ff]"></div>
+            <div className="absolute w-4 h-4 bg-[#FF6B00] rounded-full left-[-9px] top-[140px] shadow-[0_0_15px_#FF6B00]"></div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -170,7 +289,7 @@ export default function AboutPage() {
               </p>
             </motion.div>
 
-            <div className="absolute w-4 h-4 bg-[#00d2ff] rounded-full left-[-9px] top-[280px] shadow-[0_0_15px_#00d2ff]"></div>
+            <div className="absolute w-4 h-4 bg-[#FF6B00] rounded-full left-[-9px] top-[280px] shadow-[0_0_15px_#FF6B00]"></div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
